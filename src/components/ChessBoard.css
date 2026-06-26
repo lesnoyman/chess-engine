@@ -1,0 +1,58 @@
+.chess-board-wrapper {
+  position: relative;
+  padding: 2.75rem 2.25rem 2.25rem 2.75rem;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(72vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 48px rgba(30, 41, 59, 0.18),
+    0 0 0 1px rgba(30, 41, 59, 0.08);
+}
+
+.chess-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+.chess-square--light {
+  background: #93a2a7;
+}
+
+.chess-square--dark {
+  background: #647079;
+}
+
+.chess-board-labels {
+  position: absolute;
+  display: grid;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  user-select: none;
+}
+
+.chess-board-labels--files {
+  bottom: 0.5rem;
+  left: 2.75rem;
+  right: 2.25rem;
+  grid-template-columns: repeat(8, 1fr);
+  text-align: center;
+}
+
+.chess-board-labels--ranks {
+  top: 2.75rem;
+  bottom: 2.25rem;
+  left: 0.5rem;
+  grid-template-rows: repeat(8, 1fr);
+  align-items: center;
+}
