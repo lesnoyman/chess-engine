@@ -6,8 +6,8 @@ import {
   ChessQueen,
   ChessRook,
 } from 'lucide-react';
-import type { Piece } from '../types/chess';
 import './ChessPiece.css';
+import type { ChessPiece } from '../engine/Engine';
 
 const pieceIcons = {
   king: ChessKing,
@@ -19,21 +19,21 @@ const pieceIcons = {
 } as const;
 
 const piecePalette = {
-  white: {
+  light: {
     fill: '#cdd9ea',
     accent: '#cdd9ea',
   },
-  black: {
+  dark: {
     fill: '#1e293b',
     accent: '#1e293b',
   },
 } as const;
 
 interface ChessPieceProps {
-  piece: Piece;
+  piece: ChessPiece;
 }
 
-export function ChessPiece({ piece }: ChessPieceProps) {
+export function BoardFigure({ piece }: ChessPieceProps) {
   const Icon = pieceIcons[piece.type];
   const palette = piecePalette[piece.color];
 
@@ -42,7 +42,7 @@ export function ChessPiece({ piece }: ChessPieceProps) {
       className={`chess-piece chess-piece--${piece.color}`}
       size={40}
       stroke={palette.accent}
-      strokeWidth={piece.color === 'white' ? 2.25 : 2}
+      strokeWidth={piece.color === 'light' ? 2.25 : 2}
       aria-hidden
     />
   );
